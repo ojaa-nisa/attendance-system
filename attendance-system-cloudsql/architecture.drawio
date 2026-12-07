@@ -1,0 +1,34 @@
+<mxfile host="app.diagrams.net" modified="2026-12-07T07:40:00.000Z" agent="Gemini" version="24.7.0">
+  <diagram id="attendance-cloudsql-gcp" name="Attendance System with Cloud SQL">
+    <mxGraphModel dx="1100" dy="650" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="gcp-box" value="Google Cloud Platform (Region: asia-southeast2 / Jakarta)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#f8fafc;strokeColor=#94a3b8;strokeWidth=2;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="250" y="90" width="700" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="dosen" value="Dosen&#xa;(Web Browser / HTTPS)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#e0f2fe;strokeColor=#0284c7;" vertex="1" parent="1">
+          <mxGeometry x="70" y="195" width="50" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="cloudrun" value="Cloud Run (Web App)&#xa;Flask + Gunicorn&#xa;URL Publik HTTPS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="200" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cloudsql" value="Cloud SQL (MySQL 8.0)&#xa;Database Terkelola&#xa;Backup Otomatis Harian" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#dcfce7;strokeColor=#16a34a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="640" y="190" width="210" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="secret" value="Secret Manager&#xa;DB_PASS (Terenskripsi)&#xa;Tanpa Password di Kode" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="340" width="200" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="1. Catat / Lihat Absensi (HTTPS)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;fontSize=11;" edge="1" parent="1" source="dosen" target="cloudrun">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="2. Unix Socket (/cloudsql)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;fontSize=11;" edge="1" parent="1" source="cloudrun" target="cloudsql">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="Inject Secret saat Runtime" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;fontSize=11;" edge="1" parent="1" source="secret" target="cloudrun">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
